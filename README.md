@@ -36,8 +36,9 @@ cd ~/dev/terminal_setup
 
 ## Language servers
 
-LSP is set up for C/C++ (`clangd`), Starlark (`starpls`), Python (`basedpyright` + `ruff`, both configured from `pyproject.toml`) and Markdown (`marksman`), but all are off by default.
-To turn one on, uncomment its line in `nvim/.config/nvim/lua/configs/lspconfig.lua` and install it with `:MasonInstall <name>`.
+The config enables `clangd` for C/C++, `ty` for Python type checking and navigation, and `marksman` for Markdown. Install their binaries with `:MasonInstall clangd ty marksman`.
+Configure `ty` per project in `ty.toml` or under `[tool.ty]` in `pyproject.toml`.
+To enable `starpls` for Starlark or `ruff` for Python linting and formatting, uncomment its line in `nvim/.config/nvim/lua/configs/lspconfig.lua` and install its binary with `:MasonInstall <name>`.
 
 Markdown is linted with `markdownlint-cli2` via `nvim-lint` (`:MasonInstall markdownlint-cli2`); rules can be tuned per project with a `.markdownlint.yaml`.
 Add linters for other filetypes in `nvim/.config/nvim/lua/configs/lint.lua`.

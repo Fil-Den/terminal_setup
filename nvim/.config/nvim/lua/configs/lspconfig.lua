@@ -6,9 +6,9 @@ require("nvchad.configs.lspconfig").defaults()
 local servers = {
   "clangd", -- C/C++, :MasonInstall clangd (needs compile_commands.json in the project)
   "marksman", -- Markdown links/headings, :MasonInstall marksman
+  "ty", -- Python types/navigation, :MasonInstall ty (reads [tool.ty] in pyproject.toml or ty.toml)
   -- "starpls", -- Starlark/Bazel, :MasonInstall starpls
-  -- "basedpyright", -- Python types/navigation, reads [tool.basedpyright] / [tool.pyright] in pyproject.toml
-  -- "ruff", -- Python lint/format, reads [tool.ruff] in pyproject.toml
+  -- "ruff", -- Python lint/format, :MasonInstall ruff (reads [tool.ruff] in pyproject.toml)
 }
 
 -- Per-server options (only used when the server is enabled above). See :h vim.lsp.config
@@ -25,15 +25,6 @@ vim.lsp.config("clangd", {
     "--background-index-priority=low",
     "-j",
     "4",
-  },
-})
-
-vim.lsp.config("basedpyright", {
-  settings = {
-    basedpyright = {
-      -- Defaults when pyproject.toml doesn't set them; pyproject.toml settings take precedence
-      analysis = { typeCheckingMode = "standard" },
-    },
   },
 })
 
