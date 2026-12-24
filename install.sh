@@ -66,7 +66,17 @@ if grep -q 'tmux-plugins/tpm' "$DOTFILES/tmux/.tmux.conf" && [[ ! -d "$HOME/.tmu
   git clone --depth 1 https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
 fi
 
-# 5. delta, needed by `sbs`; not fatal if it can't be installed
+# 5. Diff viewers
+if ! command -v hunk >/dev/null 2>&1; then
+  if command -v brew >/dev/null 2>&1; then
+    info "Installing Hunk via Homebrew"
+    brew install hunk || true
+  fi
+  if ! command -v hunk >/dev/null 2>&1; then
+    warn "Hunk not installed (the default sbs viewer). See https://github.com/modem-dev/hunk#install"
+  fi
+fi
+
 if ! command -v delta >/dev/null 2>&1; then
   if command -v brew >/dev/null 2>&1; then
     info "Installing delta via Homebrew"
@@ -76,7 +86,7 @@ if ! command -v delta >/dev/null 2>&1; then
     sudo apt-get install -y git-delta || true
   fi
   if ! command -v delta >/dev/null 2>&1; then
-    warn "delta not installed (needed by sbs). Get a binary from https://github.com/dandavison/delta/releases"
+    warn "delta not installed (needed by sbs --delta). Get a binary from https://github.com/dandavison/delta/releases"
   fi
 fi
 

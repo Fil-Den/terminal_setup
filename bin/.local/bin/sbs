@@ -1,10 +1,33 @@
 #!/usr/bin/env bash
-# Side-by-side diff viewer built on delta.
+# Side-by-side diff viewer using Hunk by default.
 #
 #   vcs diff | sbs        view a unified diff from stdin
 #   sbs change.patch      view a patch file
 #   sbs old.txt new.txt   compare two files
+#   sbs --delta ...      use Delta for any of the above
 set -euo pipefail
+
+if [[ ${1:-} != --delta ]]; then
+  if [[ ${1:-} == --hunk ]]; then
+    shift
+  fi
+  if ! command -v hunk >/dev/null 2>&1; then
+    echo "sbs: hunk not found. See https://github.com/modem-dev/hunk#install or use sbs --delta." >&2
+    exit 1
+  fi
+
+  hunk_options=(--mode split --line-numbers --theme github-light)
+  case $# in
+    0) exec hunk patch "${hunk_options[@]}" - ;;
+    1) exec hunk patch "${hunk_options[@]}" "$1" ;;
+    2) exec hunk diff "${hunk_options[@]}" --files "$1" "$2" ;;
+    *)
+      echo "Usage: sbs [--hunk | --delta] [patch | old-file new-file]" >&2
+      exit 2
+      ;;
+  esac
+fi
+shift
 
 if ! command -v delta >/dev/null 2>&1; then
   echo "sbs: delta not found (brew install git-delta / apt install git-delta)" >&2

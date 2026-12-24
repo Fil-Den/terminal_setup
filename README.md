@@ -22,7 +22,8 @@ Each top-level folder is a [GNU Stow](https://www.gnu.org/software/stow/) packag
 - tmux
 - [JetBrains Mono](https://www.jetbrains.com/lp/mono/) in your terminal (WezTerm falls back to its built-in Nerd Font symbols for icons)
 - GNU Stow (`install.sh` installs it via brew/apt if missing)
-- [delta](https://github.com/dandavison/delta) for `sbs` (`install.sh` installs it via brew/apt if missing; otherwise use a release binary)
+- [Hunk](https://github.com/modem-dev/hunk#install) for `sbs` (`install.sh` installs it via Homebrew when available)
+- [Delta](https://github.com/dandavison/delta) for `sbs --delta` (`install.sh` installs it via brew/apt if missing)
 
 ## Install
 
@@ -71,7 +72,7 @@ Without any template you get a plain session in the current directory. Inside tm
 
 ## Diffs
 
-`sbs` shows any unified diff side by side, with syntax highlighting and line numbers. It works with every VCS that can output a git-style diff:
+`sbs` opens unified diffs in Hunk's interactive split view with syntax highlighting and line numbers. It works with any VCS that outputs a Git-style diff.
 
 ```sh
 vcs diff | sbs        # diff from stdin
@@ -79,9 +80,15 @@ sbs change.patch      # patch file
 sbs old.txt new.txt   # two files
 ```
 
-In the pager, `n` / `N` jump to the next / previous file and `q` quits. Settings live in `delta/.config/delta/config`.
+Use `--delta` for the Delta pager. In Delta, `n` / `N` jump to the next / previous file and `q` quits. Settings live in `delta/.config/delta/config`.
 
-To get the same view from git, add this to `~/.gitconfig`:
+```sh
+vcs diff | sbs --delta
+sbs --delta change.patch
+sbs --delta old.txt new.txt
+```
+
+To use Delta from Git, add this to `~/.gitconfig`:
 
 ```ini
 [include]
