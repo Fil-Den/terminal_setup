@@ -4,7 +4,7 @@
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PACKAGES=(nvim tmux bin delta)
+PACKAGES=(nvim tmux bin delta shell)
 TS="$(date +%Y%m%d%H%M%S)"
 
 info() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
@@ -34,6 +34,7 @@ package_targets() {
     bin)  find .local/bin -type f ! -name .gitkeep ;;
     tmux) echo ".tmux.conf"; echo ".config/tmux-session" ;;
     delta) echo ".config/delta" ;;
+    shell) echo ".config/terminal_setup" ;;
     *)    find . -mindepth 1 -maxdepth 1 ! -name '.stow-local-ignore' | sed 's|^\./||' ;;
   esac
 }
@@ -95,5 +96,17 @@ case ":$PATH:" in
   *":$HOME/.local/bin:"*) ;;
   *) warn "~/.local/bin is not on your PATH. Add: export PATH=\"\$HOME/.local/bin:\$PATH\"" ;;
 esac
+
+# 7. Load bell without taking over the user's shell configuration.
+bell_init='if [ -r "$HOME/.config/terminal_setup/bell.sh" ]; then . "$HOME/.config/terminal_setup/bell.sh"; fi'
+case "${SHELL:-}" in
+  */bash|bash) rc_file="$HOME/.bashrc" ;;
+  */zsh|zsh)   rc_file="${ZDOTDIR:-$HOME}/.zshrc" ;;
+  *)           rc_file=""; warn "To enable bell in Bash or Zsh, add: $bell_init" ;;
+esac
+if [[ -n "$rc_file" ]] && ! grep -Fxq "$bell_init" "$rc_file" 2>/dev/null; then
+  info "Enabling bell in $rc_file"
+  printf '\n%s\n' "$bell_init" >> "$rc_file"
+fi
 
 info "Done. Open nvim to let lazy.nvim install plugins."

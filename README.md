@@ -15,6 +15,7 @@ Each top-level folder is a [GNU Stow](https://www.gnu.org/software/stow/) packag
 | `tmux/` | `~/.tmux.conf` |
 | `bin/`  | `~/.local/bin/` (tmux session script, `sbs` diff viewer) |
 | `delta/` | `~/.config/delta` (side-by-side diff settings) |
+| `shell/` | `~/.config/terminal_setup/bell.sh` (Bash and Zsh function) |
 
 ## Requirements
 
@@ -34,6 +35,25 @@ cd ~/dev/terminal_setup
 ```
 
 `install.sh` is safe to re-run. Existing non-symlinked configs are moved to `*.bak.<timestamp>`.
+
+## Terminal bell
+
+`./install.sh` adds a line to `~/.bashrc` or `~/.zshrc` based on `$SHELL` (respecting `$ZDOTDIR` for Zsh).
+Open a new shell or run `source ~/.config/terminal_setup/bell.sh` to use it immediately.
+
+`bell` rings the terminal bell and returns the previous command's exit status.
+
+```sh
+bazel build //...; bell     # always
+echo $?                     # original build status
+bazel build //... && bell   # only on success
+bazel build //... || bell   # only on failure
+```
+
+When a bell rings in another tmux window, tmux marks its label with 🔔 and a yellow
+background until you visit it. It also forwards the bell to your terminal and
+shows a message for three seconds.
+Press `prefix` then `A` to jump to the next window with an alert.
 
 ## Language servers
 
